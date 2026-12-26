@@ -163,8 +163,8 @@ html, body {
   background: rgb(255 255 255 / .16);
   color: #FFFFFF;
 }
-.hero-badge.up { background: rgb(255 107 107 / .28); }
-.hero-badge.down { background: rgb(96 165 250 / .28); }
+.hero-badge.up { background: rgb(255 107 107 / .24); color: #FFC2C2; }
+.hero-badge.down { background: rgb(96 165 250 / .24); color: #BFDBFE; }
 .weight-bar {
   display: flex;
   height: 8px;
@@ -504,6 +504,22 @@ html, body {
 }
 
 /* Wide desktop layout */
+@media (max-width: 480px) {
+  .hero-stats { gap: 6px; }
+  .hero-stat { padding: 10px 8px; }
+  .hero-stat .v { font-size: 13px; letter-spacing: -0.02em; }
+  .controls { flex-wrap: nowrap; gap: 6px; }
+  .tabs { gap: 4px; }
+  .tab-btn { padding: 0 10px; }
+  .sort-btn { padding: 0 8px; flex-shrink: 0; white-space: nowrap; }
+  .row-sub { white-space: normal; }
+  .row-title { flex-wrap: wrap; }
+}
+@media (max-width: 359px) {
+  .hero { padding: 16px; }
+  .hero-stat { padding: 10px 6px; }
+  .hero-stat .v { font-size: 12px; }
+}
 @media (min-width: 720px) {
   .wrap { padding: 24px 24px 40px; gap: 16px; }
   .hero { padding: 24px; }
@@ -895,6 +911,7 @@ html, body {
   var AS_OF_NOTE = '한국 KRX 2026-12-24 / 미국 2026-12-24 조기 폐장'; // 하단 안내
   var FX_USDKRW = 1335.4; // 원/달러 환율 (미국 종목 원화 환산)
 
+  // chg: 등락률(%). 등락률을 모르면 null (화면에 '종가'로 표시)
   var INDICES = [
     { name: '코스피', val: '5,246.43', chg: 0.44 },
     { name: '코스닥', val: '737.23', chg: -0.45 },
@@ -903,9 +920,9 @@ html, body {
     { name: 'S&P 500', val: '7,430.93', chg: 0.71 },
     { name: '나스닥', val: '25,187.15', chg: 0.63 },
     { name: '반도체(SOX)', val: '9,743.25', chg: -0.90 },
-    { name: '미 10년물', val: '5.02%', chg: 0 },
-    { name: 'WTI 유가', val: '$80.81', chg: 0 },
-    { name: 'VIX', val: '14.82', chg: 0 }
+    { name: '미 10년물', val: '5.02%', chg: null },
+    { name: 'WTI 유가', val: '$80.81', chg: null },
+    { name: 'VIX', val: '14.82', chg: null }
   ];
 
   // 종목별 기준 시세 — price: 현재가(한국 원 / 미국 달러), chgPct: 전일 대비 등락률(%)
@@ -1061,8 +1078,8 @@ html, body {
   function renderIndices() {
     var wrap = document.getElementById('indexStrip');
     wrap.innerHTML = INDICES.map(function (it) {
-      var cls = it.chg === 0 ? 'flat' : dirClass(it.chg);
-      var chgTxt = it.chg === 0 ? '마감 확정' : fmtSignedPct(it.chg);
+      var cls = dirClass(it.chg);
+      var chgTxt = it.chg === null ? '종가' : fmtSignedPct(it.chg);
       return '<div class="idx-chip">'
         + '<div class="name">' + it.name + '</div>'
         + '<div class="val">' + it.val + '</div>'
