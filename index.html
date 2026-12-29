@@ -906,16 +906,16 @@ html, body {
   // 시세 데이터 — 최신 마감가로 갱신할 때는 이 블록만 수정하면 됩니다.
   // (README.md '시세 갱신 방법' 참고)
   // ===================================================================
-  var AS_OF = '2026-12-28'; // 기준일 (YYYY-MM-DD)
-  var AS_OF_SUB = '한국 2026-12-28 · 미국 2026-12-28 마감 기준'; // 상단 부제
-  var AS_OF_NOTE = '한국 KRX 2026-12-28 / 미국 2026-12-28 정규장'; // 하단 안내
-  var FX_USDKRW = 1335.8; // 원/달러 환율 (미국 종목 원화 환산)
+  var AS_OF = '2026-12-29'; // 기준일 (YYYY-MM-DD)
+  var AS_OF_SUB = '한국 2026-12-29 · 미국 2026-12-28 마감 기준'; // 상단 부제
+  var AS_OF_NOTE = '한국 KRX 2026-12-29 / 미국 2026-12-28 정규장'; // 하단 안내
+  var FX_USDKRW = 1330.3; // 원/달러 환율 (미국 종목 원화 환산)
 
   // chg: 등락률(%). 등락률을 모르면 null (화면에 '종가'로 표시)
   var INDICES = [
-    { name: '코스피', val: '5,139.09', chg: -2.05 },
-    { name: '코스닥', val: '737.70', chg: 0.06 },
-    { name: '원/달러', val: '1,335.8원', chg: 0.13 },
+    { name: '코스피', val: '5,238.44', chg: 1.93 },
+    { name: '코스닥', val: '761.80', chg: 3.27 },
+    { name: '원/달러', val: '1,330.3원', chg: -0.41 },
     { name: '다우존스', val: '50,481.92', chg: -0.11 },
     { name: 'S&P 500', val: '7,418.97', chg: -0.16 },
     { name: '나스닥', val: '25,090.63', chg: -0.38 },
@@ -927,12 +927,12 @@ html, body {
 
   // 종목별 기준 시세 — price: 현재가(한국 원 / 미국 달러), chgPct: 전일 대비 등락률(%)
   var BASE_STOCKS = [
-    { id: '005380', name: '현대차', ticker: '005380', market: 'KR', price: 311000, chgPct: -4.75, role: '보유' },
-    { id: '005930', name: '삼성전자', ticker: '005930', market: 'KR', price: 178700, chgPct: -2.72, role: '보유' },
-    { id: '000660', name: 'SK하이닉스', ticker: '000660', market: 'KR', price: 1134000, chgPct: -3.74, role: '보유' },
-    { id: '009830', name: '한화솔루션', ticker: '009830', market: 'KR', price: 22700, chgPct: 1.79, role: '보유' },
-    { id: '051600', name: '한전KPS', ticker: '051600', market: 'KR', price: 37450, chgPct: 0.54, role: '보유' },
-    { id: '006400', name: '삼성SDI', ticker: '006400', market: 'KR', price: 420500, chgPct: -1.64, role: '보유' },
+    { id: '005380', name: '현대차', ticker: '005380', market: 'KR', price: 318000, chgPct: 2.25, role: '보유' },
+    { id: '005930', name: '삼성전자', ticker: '005930', market: 'KR', price: 181100, chgPct: 1.34, role: '보유' },
+    { id: '000660', name: 'SK하이닉스', ticker: '000660', market: 'KR', price: 1157000, chgPct: 2.03, role: '보유' },
+    { id: '009830', name: '한화솔루션', ticker: '009830', market: 'KR', price: 27200, chgPct: 19.82, role: '보유' },
+    { id: '051600', name: '한전KPS', ticker: '051600', market: 'KR', price: 37000, chgPct: -1.20, role: '보유' },
+    { id: '006400', name: '삼성SDI', ticker: '006400', market: 'KR', price: 470500, chgPct: 11.89, role: '보유' },
     { id: 'SNDK', name: '샌디스크', ticker: 'SNDK', market: 'US', price: 87.70, chgPct: 0.27, role: '보유' },
     { id: 'SPCX', name: '스페이스X', ticker: 'SPCX', market: 'US', price: 154.47, chgPct: -0.44, role: '보유' },
     { id: 'TSLA', name: '테슬라', ticker: 'TSLA', market: 'US', price: 385.83, chgPct: -1.95, role: '보유' },
